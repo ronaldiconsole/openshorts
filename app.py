@@ -2254,3 +2254,7 @@ async def saasshorts_voices(
         ],
         "source": "defaults",
     }
+
+# === Script to Video (addon) ===
+from script_to_video import stv_app
+app.mount("/stv", stv_app)
