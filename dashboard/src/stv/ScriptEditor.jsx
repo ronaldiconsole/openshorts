@@ -2,7 +2,7 @@ import React from 'react';
 import { Plus } from 'lucide-react';
 import SceneCard from './SceneCard';
 
-const ScriptEditor = ({ title, scenes, onTitleChange, onSceneUpdate, onSceneDelete, onAddScene, geminiKey }) => {
+const ScriptEditor = ({ title, scenes, onTitleChange, onSceneUpdate, onSceneDelete, onAddScene, config }) => {
   return (
     <div className="space-y-4">
       {/* Title Input */}
@@ -26,7 +26,7 @@ const ScriptEditor = ({ title, scenes, onTitleChange, onSceneUpdate, onSceneDele
             index={index}
             onUpdate={onSceneUpdate}
             onDelete={onSceneDelete}
-            geminiKey={geminiKey}
+            config={config}
           />
         ))}
       </div>

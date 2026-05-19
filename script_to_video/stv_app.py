@@ -63,12 +63,16 @@ async def _cleanup_old_jobs():
 
 
 def _get_api_keys(request: Request) -> dict:
-    """Extract API keys from request headers."""
+    """Extract API keys and base URLs from request headers."""
     return {
         "openai_key": request.headers.get("X-Openai-Key") or os.environ.get("OPENAI_API_KEY"),
+        "openai_base_url": request.headers.get("X-Openai-Base-Url") or os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1"),
         "elevenlabs_key": request.headers.get("X-Elevenlabs-Key") or os.environ.get("ELEVENLABS_API_KEY"),
+        "elevenlabs_base_url": request.headers.get("X-Elevenlabs-Base-Url") or os.environ.get("ELEVENLABS_BASE_URL", "https://api.elevenlabs.io"),
         "unsplash_key": request.headers.get("X-Unsplash-Key") or os.environ.get("UNSPLASH_ACCESS_KEY"),
+        "unsplash_base_url": request.headers.get("X-Unsplash-Base-Url") or os.environ.get("UNSPLASH_BASE_URL", "https://api.unsplash.com"),
         "pexels_key": request.headers.get("X-Pexels-Key") or os.environ.get("PEXELS_API_KEY"),
+        "pexels_base_url": request.headers.get("X-Pexels-Base-Url") or os.environ.get("PEXELS_BASE_URL", "https://api.pexels.com"),
     }
 
 
@@ -163,7 +167,7 @@ async def generate_image(
         raise HTTPException(status_code=400, detail="OpenAI API key required")
 
     try:
-        gen = AIImageGenerator(api_key=keys["openai_key"])
+        gen = AIImageGenerator(api_key=keys["openai_key"], base_url=keys["openai_base_url"])
         result = await asyncio.get_event_loop().run_in_executor(
             None,
             lambda: gen.generate_image(body.prompt, body.style, body.aspect_ratio.value)
@@ -186,6 +190,8 @@ async def stock_search(
         searcher = StockImageSearch(
             unsplash_key=keys["unsplash_key"],
             pexels_key=keys["pexels_key"],
+            unsplash_base_url=keys["unsplash_base_url"],
+            pexels_base_url=keys["pexels_base_url"],
         )
         results = await asyncio.get_event_loop().run_in_executor(
             None,
@@ -206,6 +212,8 @@ async def list_voices(request: Request, provider: str = "elevenlabs"):
         engine = TTSEngine(
             elevenlabs_key=keys["elevenlabs_key"],
             openai_key=keys["openai_key"],
+            elevenlabs_base_url=keys["elevenlabs_base_url"],
+            openai_base_url=keys["openai_base_url"],
         )
         voices = await asyncio.get_event_loop().run_in_executor(
             None,

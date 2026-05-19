@@ -20,9 +20,11 @@ OPENAI_VOICES = [
 
 
 class TTSEngine:
-    def __init__(self, elevenlabs_key: str = None, openai_key: str = None):
+    def __init__(self, elevenlabs_key: str = None, openai_key: str = None, elevenlabs_base_url: str = None, openai_base_url: str = None):
         self.elevenlabs_key = elevenlabs_key or os.environ.get("ELEVENLABS_API_KEY")
         self.openai_key = openai_key or os.environ.get("OPENAI_API_KEY")
+        self.elevenlabs_base_url = elevenlabs_base_url or "https://api.elevenlabs.io"
+        self.openai_base_url = openai_base_url or "https://api.openai.com/v1"
 
     def generate_audio(self, text: str, voice_id: str, provider: str, output_path: str) -> str:
         """Generate audio from text. Returns output_path on success."""
@@ -46,7 +48,7 @@ class TTSEngine:
         if not self.elevenlabs_key:
             raise ValueError("ElevenLabs API key not configured")
 
-        url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}"
+        url = f"{self.elevenlabs_base_url}/v1/text-to-speech/{voice_id}"
         headers = {
             "xi-api-key": self.elevenlabs_key,
             "Content-Type": "application/json",
@@ -72,7 +74,7 @@ class TTSEngine:
         if openai is None:
             raise RuntimeError("openai package not installed")
 
-        client = openai.OpenAI(api_key=self.openai_key)
+        client = openai.OpenAI(api_key=self.openai_key, base_url=self.openai_base_url)
         response = client.audio.speech.create(
             model="tts-1",
             voice=voice_id,
@@ -87,7 +89,7 @@ class TTSEngine:
         if not self.elevenlabs_key:
             raise ValueError("ElevenLabs API key not configured")
 
-        url = "https://api.elevenlabs.io/v1/voices"
+        url = f"{self.elevenlabs_base_url}/v1/voices"
         headers = {"xi-api-key": self.elevenlabs_key}
 
         with httpx.Client(timeout=30) as client:

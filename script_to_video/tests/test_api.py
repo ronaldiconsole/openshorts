@@ -57,6 +57,7 @@ class TestStockSearch:
     def test_returns_images(self):
         with patch("script_to_video.stv_app._get_api_keys", return_value={
             "unsplash_key": "test", "pexels_key": "test",
+            "unsplash_base_url": "https://api.unsplash.com", "pexels_base_url": "https://api.pexels.com",
         }):
             with patch("script_to_video.stock_image.StockImageSearch.search", return_value=[
                 {"id": "1", "url": "https://img.com/1.jpg", "thumb": "https://img.com/1s.jpg", "author": "Test", "source": "unsplash"}

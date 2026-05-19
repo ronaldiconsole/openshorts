@@ -25,8 +25,9 @@ SIZE_MAP = {
 
 
 class AIImageGenerator:
-    def __init__(self, api_key: str = None):
+    def __init__(self, api_key: str = None, base_url: str = None):
         self.api_key = api_key or os.environ.get("OPENAI_API_KEY")
+        self.base_url = base_url or "https://api.openai.com/v1"
 
     def generate_image(self, prompt: str, style: str, aspect_ratio: str) -> dict:
         """Generate an image using DALL-E 3. Returns {url, revised_prompt}."""
@@ -38,7 +39,7 @@ class AIImageGenerator:
         dall_e_style = STYLE_MAP.get(style, "natural")
         size = SIZE_MAP.get(aspect_ratio, "1024x1024")
 
-        client = openai.OpenAI(api_key=self.api_key)
+        client = openai.OpenAI(api_key=self.api_key, base_url=self.base_url)
         response = client.images.generate(
             model="dall-e-3",
             prompt=prompt,

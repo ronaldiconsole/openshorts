@@ -3,7 +3,8 @@ services:
     build: .
     container_name: openshorts-backend
     ports:
-      - "8000:8000"
+      - "18731:8000"
+    env_file: .env
     volumes:
       - .:/app
       - /app/__pycache__
@@ -14,7 +15,7 @@ services:
     build: ./dashboard
     container_name: openshorts-frontend
     ports:
-      - "5175:5173"
+      - "18732:5173"
     volumes:
       - ./dashboard:/app
       - /app/node_modules

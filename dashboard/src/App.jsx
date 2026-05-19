@@ -157,6 +157,27 @@ function App() {
   });
 
   const [uploadUserId, setUploadUserId] = useState(() => localStorage.getItem('uploadUserId') || '');
+  // Script to Video API State
+  const [stvOpenaiBaseUrl, setStvOpenaiBaseUrl] = useState(() => localStorage.getItem('stv_openai_base_url') || 'https://api.openai.com/v1');
+  const [stvOpenaiKey, setStvOpenaiKey] = useState(() => {
+    const stored = localStorage.getItem('stv_openai_key_v1');
+    if (stored) return decrypt(stored);
+    return '';
+  });
+  const [stvElevenLabsBaseUrl, setStvElevenLabsBaseUrl] = useState(() => localStorage.getItem('stv_elevenlabs_base_url') || 'https://api.elevenlabs.io');
+  const [stvUnsplashBaseUrl, setStvUnsplashBaseUrl] = useState(() => localStorage.getItem('stv_unsplash_base_url') || 'https://api.unsplash.com');
+  const [stvUnsplashKey, setStvUnsplashKey] = useState(() => {
+    const stored = localStorage.getItem('stv_unsplash_key_v1');
+    if (stored) return decrypt(stored);
+    return '';
+  });
+  const [stvPexelsBaseUrl, setStvPexelsBaseUrl] = useState(() => localStorage.getItem('stv_pexels_base_url') || 'https://api.pexels.com');
+  const [stvPexelsKey, setStvPexelsKey] = useState(() => {
+    const stored = localStorage.getItem('stv_pexels_key_v1');
+    if (stored) return decrypt(stored);
+    return '';
+  });
+
   const [userProfiles, setUserProfiles] = useState([]); // List of {username, connected: []}
   const [showKeyModal, setShowKeyModal] = useState(false);
   const [jobId, setJobId] = useState(null);
@@ -725,13 +746,95 @@ function App() {
                     </div>
                     <br />
                     <span className="text-zinc-600 italic">
-                      Keys are only stored in your browser. Sent to backend only to process requests.
-                    </span>
+                     Keys are only stored in your browser. Sent to backend only to process requests.
+                   </span>
+                 </p>
+               </div>
+             </div>
+              <div className="glass-panel p-6 mt-8">
+                <div className="flex items-center justify-between mb-4">
+                  <h2 className="text-lg font-semibold">Script to Video</h2>
+                  <span className="text-[10px] bg-purple-500/10 border border-purple-500/20 px-2 py-0.5 rounded text-purple-400 uppercase tracking-wider">New</span>
+                </div>
+                <p className="text-xs text-zinc-500 mb-6 leading-relaxed">
+                  Buat video short dari script dengan AI. Requires <strong>OpenAI</strong> (DALL-E 3 + TTS) and stock image APIs. You can customize base URLs for proxy/enterprise endpoints.
+                </p>
+                <div className="space-y-6">
+                  {/* OpenAI */}
+                  <div className="space-y-3">
+                    <h3 className="text-sm font-medium text-zinc-300">OpenAI (Image Gen + TTS)</h3>
+                    <div>
+                      <label className="block text-xs text-zinc-500 mb-1">Base URL</label>
+                      <input type="text" value={stvOpenaiBaseUrl} onChange={(e) => setStvOpenaiBaseUrl(e.target.value)} className="input-field" placeholder="https://api.openai.com/v1" />
+                    </div>
+                    <div>
+                      <label className="block text-xs text-zinc-500 mb-1">API Key</label>
+                      <div className="flex gap-2">
+                        <input type="password" value={stvOpenaiKey} onChange={(e) => setStvOpenaiKey(e.target.value)} className="input-field" placeholder="sk-..." />
+                        <button onClick={() => { if (stvOpenaiKey) { localStorage.setItem('stv_openai_key_v1', encrypt(stvOpenaiKey)); localStorage.setItem('stv_openai_base_url', stvOpenaiBaseUrl); alert('OpenAI key saved!'); } }} className="btn-primary py-2 px-4 text-sm">Save</button>
+                      </div>
+                    </div>
+                    <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer" className="text-[10px] text-zinc-600 hover:text-zinc-400">Get key: platform.openai.com/api-keys</a>
+                  </div>
+
+                  {/* ElevenLabs */}
+                  <div className="space-y-3 border-t border-white/5 pt-4">
+                    <h3 className="text-sm font-medium text-zinc-300">ElevenLabs (TTS)</h3>
+                    <div>
+                      <label className="block text-xs text-zinc-500 mb-1">Base URL</label>
+                      <input type="text" value={stvElevenLabsBaseUrl} onChange={(e) => setStvElevenLabsBaseUrl(e.target.value)} className="input-field" placeholder="https://api.elevenlabs.io" />
+                    </div>
+                    <div>
+                      <label className="block text-xs text-zinc-500 mb-1">API Key</label>
+                      <div className="flex gap-2">
+                        <input type="password" value={elevenLabsKey} onChange={(e) => setElevenLabsKey(e.target.value)} className="input-field" placeholder="sk_..." />
+                        <button onClick={() => { if (elevenLabsKey) { localStorage.setItem('elevenLabsKey_v1', encrypt(elevenLabsKey)); localStorage.setItem('stv_elevenlabs_base_url', stvElevenLabsBaseUrl); alert('ElevenLabs key saved!'); } }} className="btn-primary py-2 px-4 text-sm">Save</button>
+                      </div>
+                    </div>
+                    <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener noreferrer" className="text-[10px] text-zinc-600 hover:text-zinc-400">Get key: elevenlabs.io/app/settings/api-keys</a>
+                  </div>
+
+                  {/* Unsplash */}
+                  <div className="space-y-3 border-t border-white/5 pt-4">
+                    <h3 className="text-sm font-medium text-zinc-300">Unsplash (Stock Images) <span className="text-[10px] text-zinc-600">Optional</span></h3>
+                    <div>
+                      <label className="block text-xs text-zinc-500 mb-1">Base URL</label>
+                      <input type="text" value={stvUnsplashBaseUrl} onChange={(e) => setStvUnsplashBaseUrl(e.target.value)} className="input-field" placeholder="https://api.unsplash.com" />
+                    </div>
+                    <div>
+                      <label className="block text-xs text-zinc-500 mb-1">API Key</label>
+                      <div className="flex gap-2">
+                        <input type="password" value={stvUnsplashKey} onChange={(e) => setStvUnsplashKey(e.target.value)} className="input-field" placeholder="Access Key..." />
+                        <button onClick={() => { if (stvUnsplashKey) { localStorage.setItem('stv_unsplash_key_v1', encrypt(stvUnsplashKey)); localStorage.setItem('stv_unsplash_base_url', stvUnsplashBaseUrl); alert('Unsplash key saved!'); } }} className="btn-primary py-2 px-4 text-sm">Save</button>
+                      </div>
+                    </div>
+                    <a href="https://unsplash.com/developers" target="_blank" rel="noopener noreferrer" className="text-[10px] text-zinc-600 hover:text-zinc-400">Free: unsplash.com/developers</a>
+                  </div>
+
+                  {/* Pexels */}
+                  <div className="space-y-3 border-t border-white/5 pt-4">
+                    <h3 className="text-sm font-medium text-zinc-300">Pexels (Stock Images) <span className="text-[10px] text-zinc-600">Optional</span></h3>
+                    <div>
+                      <label className="block text-xs text-zinc-500 mb-1">Base URL</label>
+                      <input type="text" value={stvPexelsBaseUrl} onChange={(e) => setStvPexelsBaseUrl(e.target.value)} className="input-field" placeholder="https://api.pexels.com" />
+                    </div>
+                    <div>
+                      <label className="block text-xs text-zinc-500 mb-1">API Key</label>
+                      <div className="flex gap-2">
+                        <input type="password" value={stvPexelsKey} onChange={(e) => setStvPexelsKey(e.target.value)} className="input-field" placeholder="API Key..." />
+                        <button onClick={() => { if (stvPexelsKey) { localStorage.setItem('stv_pexels_key_v1', encrypt(stvPexelsKey)); localStorage.setItem('stv_pexels_base_url', stvPexelsBaseUrl); alert('Pexels key saved!'); } }} className="btn-primary py-2 px-4 text-sm">Save</button>
+                      </div>
+                    </div>
+                    <a href="https://www.pexels.com/api/" target="_blank" rel="noopener noreferrer" className="text-[10px] text-zinc-600 hover:text-zinc-400">Free: pexels.com/api</a>
+                  </div>
+
+                  <p className="text-[10px] text-zinc-600 italic border-t border-white/5 pt-3">
+                    Keys are only stored in your browser. Sent to backend only to process requests.
                   </p>
                 </div>
               </div>
-            </div>
-          )}
+           </div>
+         )}
 
           {/* View: SaaS Shorts */}
           {activeTab === 'saasshorts' && (
@@ -862,7 +965,17 @@ function App() {
           {/* View: Script to Video */}
           {activeTab === 'script-to-video' && (
             <div className="h-full overflow-y-auto custom-scrollbar animate-[fadeIn_0.3s_ease-out]">
-              <ScriptToVideoTab config={{ geminiKey: apiKey, elevenLabsKey, openaiKey: '' }} />
+              <ScriptToVideoTab config={{
+                geminiKey: apiKey,
+                elevenLabsKey: elevenLabsKey,
+                elevenLabsBaseUrl: stvElevenLabsBaseUrl,
+                openaiKey: stvOpenaiKey,
+                openaiBaseUrl: stvOpenaiBaseUrl,
+                unsplashKey: stvUnsplashKey,
+                unsplashBaseUrl: stvUnsplashBaseUrl,
+                pexelsKey: stvPexelsKey,
+                pexelsBaseUrl: stvPexelsBaseUrl,
+              }} />
             </div>
           )}
 

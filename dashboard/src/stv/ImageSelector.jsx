@@ -8,7 +8,7 @@ const TABS = [
   { id: 'upload', label: 'Upload', icon: Upload },
 ];
 
-const ImageSelector = ({ scene, index, onUpdate, geminiKey }) => {
+const ImageSelector = ({ scene, index, onUpdate, config }) => {
   const [loading, setLoading] = useState(false);
   const [stockQuery, setStockQuery] = useState('');
   const [stockResults, setStockResults] = useState([]);
@@ -23,7 +23,7 @@ const ImageSelector = ({ scene, index, onUpdate, geminiKey }) => {
     setLoading(true);
     setError('');
     try {
-      const result = await generateImage(scene.image_prompt, scene.image_style || 'realistic', '9:16', geminiKey);
+      const result = await generateImage(scene.image_prompt, scene.image_style || 'realistic', '9:16', config);
       handleChange('image_url', result.url);
     } catch (e) {
       setError(e.message);
@@ -37,7 +37,7 @@ const ImageSelector = ({ scene, index, onUpdate, geminiKey }) => {
     setLoading(true);
     setError('');
     try {
-      const result = await searchStock(stockQuery, 'unsplash', geminiKey);
+      const result = await searchStock(stockQuery, 'unsplash', config);
       setStockResults(result.images || []);
     } catch (e) {
       setError(e.message);

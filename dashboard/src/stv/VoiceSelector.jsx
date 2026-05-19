@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Volume2, Loader2 } from 'lucide-react';
 import { listVoices } from './api';
 
-const VoiceSelector = ({ voiceProvider, voiceId, onProviderChange, onVoiceChange, geminiKey }) => {
+const VoiceSelector = ({ voiceProvider, voiceId, onProviderChange, onVoiceChange, config }) => {
   const [voices, setVoices] = useState([]);
   const [loading, setLoading] = useState(false);
 
@@ -13,7 +13,7 @@ const VoiceSelector = ({ voiceProvider, voiceId, onProviderChange, onVoiceChange
   const loadVoices = async () => {
     setLoading(true);
     try {
-      const result = await listVoices(voiceProvider, geminiKey);
+      const result = await listVoices(voiceProvider, config);
       setVoices(result.voices || []);
       if (!voiceId && result.voices?.length > 0) {
         onVoiceChange(result.voices[0].id);

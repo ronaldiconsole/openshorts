@@ -2,7 +2,7 @@ import React from 'react';
 import { Trash2, GripVertical, Clock } from 'lucide-react';
 import ImageSelector from './ImageSelector';
 
-const SceneCard = ({ scene, index, onUpdate, onDelete, geminiKey }) => {
+const SceneCard = ({ scene, index, onUpdate, onDelete, config }) => {
   const handleChange = (field, value) => {
     onUpdate(index, { ...scene, [field]: value });
   };
@@ -52,7 +52,7 @@ const SceneCard = ({ scene, index, onUpdate, onDelete, geminiKey }) => {
         scene={scene}
         index={index}
         onUpdate={onUpdate}
-        geminiKey={geminiKey}
+        config={config}
       />
     </div>
   );

@@ -101,7 +101,7 @@ const ScriptToVideoTab = ({ config }) => {
         subtitle_style: subtitleStyle,
       };
 
-      const result = await createVideo(data, geminiKey);
+      const result = await createVideo(data, config);
       setJobId(result.job_id);
     } catch (e) {
       setGenerating(false);
@@ -133,7 +133,7 @@ const ScriptToVideoTab = ({ config }) => {
           voiceId={voiceId}
           onProviderChange={setVoiceProvider}
           onVoiceChange={setVoiceId}
-          geminiKey={geminiKey}
+          config={config}
         />
         <div className="w-px h-6 bg-white/10" />
         <div className="flex items-center gap-2">
@@ -158,7 +158,7 @@ const ScriptToVideoTab = ({ config }) => {
         onSceneUpdate={handleSceneUpdate}
         onSceneDelete={handleSceneDelete}
         onAddScene={handleAddScene}
-        geminiKey={geminiKey}
+        config={config}
       />
 
       {/* Generate Button */}

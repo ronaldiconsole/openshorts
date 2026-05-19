@@ -5,9 +5,11 @@ import httpx
 
 
 class StockImageSearch:
-    def __init__(self, unsplash_key: str = None, pexels_key: str = None):
+    def __init__(self, unsplash_key: str = None, pexels_key: str = None, unsplash_base_url: str = None, pexels_base_url: str = None):
         self.unsplash_key = unsplash_key or os.environ.get("UNSPLASH_ACCESS_KEY")
         self.pexels_key = pexels_key or os.environ.get("PEXELS_API_KEY")
+        self.unsplash_base_url = unsplash_base_url or "https://api.unsplash.com"
+        self.pexels_base_url = pexels_base_url or "https://api.pexels.com"
 
     def search(self, query: str, provider: str = "unsplash", limit: int = 10) -> list:
         """Search for stock images. Returns list of {id, url, thumb, author, source}."""
@@ -34,7 +36,7 @@ class StockImageSearch:
         if not self.unsplash_key:
             raise ValueError("Unsplash API key not configured")
 
-        url = "https://api.unsplash.com/search/photos"
+        url = f"{self.unsplash_base_url}/search/photos"
         params = {"query": query, "per_page": limit}
         headers = {"Authorization": f"Client-ID {self.unsplash_key}"}
 
@@ -59,7 +61,7 @@ class StockImageSearch:
         if not self.pexels_key:
             raise ValueError("Pexels API key not configured")
 
-        url = "https://api.pexels.com/v1/search"
+        url = f"{self.pexels_base_url}/v1/search"
         params = {"query": query, "per_page": limit}
         headers = {"Authorization": self.pexels_key}
 
