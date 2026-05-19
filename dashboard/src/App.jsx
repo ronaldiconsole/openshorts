@@ -8,6 +8,7 @@ import ProcessingAnimation from './components/ProcessingAnimation';
 import ThumbnailStudio from './components/ThumbnailStudio';
 import SaaShortsTab from './components/SaaShortsTab';
 import UGCGallery from './components/UGCGallery';
+import ScriptToVideoTab from './stv/ScriptToVideoTab';
 import ScheduleWeekModal from './components/ScheduleWeekModal';
 import { getApiUrl } from './config';
 
@@ -419,6 +420,14 @@ function App() {
         >
           <Image size={20} />
           <span className="font-medium hidden lg:block">YouTube Studio</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab('script-to-video')}
+          className={`w-full flex items-center gap-3 px-3 py-3 rounded-xl transition-colors ${activeTab === 'script-to-video' ? 'bg-purple-500/10 text-purple-400' : 'text-zinc-400 hover:text-white hover:bg-white/5'}`}
+        >
+          <Sparkles size={20} />
+          <span className="font-medium hidden lg:block">Script to Video</span>
         </button>
 
         {/* <button
@@ -848,6 +857,13 @@ function App() {
           {/* View: UGC Gallery */}
           {activeTab === 'ugc-gallery' && (
             <UGCGallery />
+          )}
+
+          {/* View: Script to Video */}
+          {activeTab === 'script-to-video' && (
+            <div className="h-full overflow-y-auto custom-scrollbar animate-[fadeIn_0.3s_ease-out]">
+              <ScriptToVideoTab config={{ geminiKey: apiKey, elevenLabsKey, openaiKey: '' }} />
+            </div>
           )}
 
           {/* View: Thumbnails */}
