@@ -7,7 +7,8 @@ export default defineConfig({
   server: {
     allowedHosts: [
       'openshorts.app',
-      'www.openshorts.app'
+      'www.openshorts.app',
+      'clip.ronaldiii.site'
     ],
     proxy: {
       '/api': {
